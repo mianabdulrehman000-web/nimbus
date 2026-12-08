@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load nimbus_extras %}
+{% block title %}{{ file.name }} — Shared via Nimbus{% endblock %}
+{% block content %}
+<section class="block"><div class="container" style="max-width:640px">
+  <div class="card center">
+    <div style="font-size:56px">{{ file.kind|kind_icon }}</div>
+    <h1 style="font-size:24px;margin:8px 0">{{ file.name }}</h1>
+    <p class="muted">{{ file.extension|upper|default:"File" }} · {{ file.size|filesize }} · Shared {{ link.created_at|date:"M d, Y" }}</p>
+    {% if unavailable %}
+      <div class="note">This sharing link is no longer available. It may have been disabled, expired, or reached its download limit. Please ask the sender for a new link.</div>
+    {% elif needs_password %}
+      <p>This file is password-protected. Enter the password to continue.</p>
+      {% if wrong_password %}<p class="errorlist">Incorrect password — please try again.</p>{% endif %}
+      <form method="post">{% csrf_token %}<input type="password" name="password" placeholder="Password" required style="max-width:300px;margin:0 auto"><p class="mt"><button class="btn btn-primary" type="submit">Unlock</button></p></form>
+    {% else %}
+      {% if file.kind == 'image' %}<img src="{% url 'share_preview' link.token %}" alt="{{ file.name }}" style="max-width:100%;border-radius:12px">
+      {% elif file.kind == 'pdf' %}<iframe src="{% url 'share_preview' link.token %}" style="width:100%;height:420px;border:1px solid var(--border);border-radius:12px"></iframe>
+      {% elif file.kind == 'video' %}<video controls src="{% url 'share_preview' link.token %}" style="width:100%;border-radius:12px"></video>
+      {% elif file.kind == 'audio' %}<audio controls src="{% url 'share_preview' link.token %}" style="width:100%"></audio>
+      {% elif file.kind == 'text' %}<iframe src="{% url 'share_preview' link.token %}" style="width:100%;height:260px;border:1px solid var(--border);border-radius:12px"></iframe>
+      {% endif %}
+      <p class="mt"><a class="btn btn-primary" href="{% url 'share_download' link.token %}" style="font-size:17px">⬇️ Download File</a></p>
+      <p class="muted">No account needed — shared securely with Nimbus.</p>
+    {% endif %}
+  </div>
+</div></section>
+{% endblock %}

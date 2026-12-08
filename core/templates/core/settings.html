@@ -1,0 +1,15 @@
+{% extends "core/app_base.html" %}
+{% block title %}Account Settings — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">⚙️ Account Settings</h1>
+<div class="card" style="max-width:560px">
+  <form method="post">{% csrf_token %}
+    <label>First name</label><input type="text" name="first_name" value="{{ user.first_name }}">
+    <label>Last name</label><input type="text" name="last_name" value="{{ user.last_name }}">
+    <label>Email</label><input type="email" value="{{ user.email }}" disabled>
+    <p class="muted">Email verified: {% if user.profile.email_verified %}✅ Yes{% else %}⚠️ Not yet — check your inbox for the verification link{% endif %} · Current plan: <strong>{{ plan.name }}</strong></p>
+    <button class="btn btn-primary" type="submit">Save settings</button>
+    <a class="btn" href="{% url 'password_change' %}">Change password</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}How to Deploy Nimbus for Free{% endblock %}
+{% block content %}
+<section class="block"><div class="container" style="max-width:860px">
+  <h2 class="title">How to Deploy Nimbus for Free</h2>
+  <p class="sub">A complete, beginner-friendly guide — from project files to a live website, using free hosting, a free database and free object storage.</p>
+  <div class="note mb"><strong>Honest note about free hosting:</strong> free tiers are limited — apps may sleep when idle, CPU/RAM is small, and local file storage is usually wiped on restart. That is why this guide pairs the app host with a separate free PostgreSQL database and S3-compatible object storage for uploaded files.</div>
+  {% for title, body, note, mistake in steps %}
+  <div class="slide">
+    <h3><span class="badge" style="font-size:14px">Step {{ forloop.counter }}</span> {{ title }}</h3>
+    <p>{{ body }}</p>
+    <div class="img-ph">🖼️ Illustration: {{ title }} — replace with a screenshot of this step (GitHub / hosting dashboard / settings screen) when publishing your own copy of the guide.</div>
+    <div class="note"><strong>Important:</strong> {{ note }}</div>
+    <p class="muted" style="margin-bottom:0"><strong>Common mistake:</strong> {{ mistake }}</p>
+  </div>
+  {% endfor %}
+  <p class="center"><a class="btn btn-primary" href="{% url 'register' %}">Create Your Free Nimbus Account</a></p>
+</div></section>
+{% endblock %}

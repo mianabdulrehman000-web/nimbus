@@ -1,0 +1,49 @@
+{% extends "core/app_base.html" %}
+{% load nimbus_extras %}
+{% block title %}My Files — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">{% if folder %}📁 {{ folder.name }}{% else %}📄 My Files{% endif %}</h1>
+{% if folder %}<p class="muted"><a href="{% url 'files' %}">My Files</a>{% if folder.parent %} / <a href="{% url 'folder' folder.parent.id %}">{{ folder.parent.name }}</a>{% endif %} / {{ folder.name }}</p>{% endif %}
+<div class="toolbar">
+  <button class="btn btn-primary btn-sm" onclick="document.getElementById('newFolder').showModal()">＋ New Folder</button>
+  <form method="get">
+    <input class="searchbox" type="text" name="q" value="{{ q }}" placeholder="Search files & folders…">
+    <select name="sort" onchange="this.form.submit()">
+      <option value="-uploaded_at" {% if sort == '-uploaded_at' %}selected{% endif %}>Newest first</option>
+      <option value="name" {% if sort == 'name' %}selected{% endif %}>Name A–Z</option>
+      <option value="-size" {% if sort == '-size' %}selected{% endif %}>Largest first</option>
+      <option value="size" {% if sort == 'size' %}selected{% endif %}>Smallest first</option>
+    </select>
+    <button class="btn btn-sm" type="submit">Search</button>
+  </form>
+</div>
+<dialog id="newFolder"><form method="post" action="{% url 'create_folder' %}">{% csrf_token %}
+  <h3>Create folder</h3>
+  {% if folder %}<input type="hidden" name="parent" value="{{ folder.id }}">{% endif %}
+  <label>Folder name</label><input type="text" name="name" required maxlength="120">
+  <p class="mt"><button class="btn btn-primary" type="submit">Create</button> <button class="btn" type="button" onclick="this.closest('dialog').close()">Cancel</button></p>
+</form></dialog>
+{% include "core/_upload_box.html" %}
+{% if folders %}
+<h2>Folders</h2>
+<div class="grid grid-4 mb">
+  {% for fo in folders %}
+  <div class="card">
+    <div class="icon">📁</div>
+    <h3><a href="{% url 'folder' fo.id %}">{{ fo.name }}</a></h3>
+    <p>{{ fo.files.count }} files · {{ fo.created_at|date:"M d, Y" }}</p>
+    <p class="mt">
+      <button class="btn btn-sm" onclick="document.getElementById('rnf{{ fo.id }}').showModal()">Rename</button>
+      <form class="inline-form" method="post" action="{% url 'delete_folder' fo.id %}">{% csrf_token %}<button class="btn btn-sm" type="submit">Trash</button></form>
+    </p>
+    <dialog id="rnf{{ fo.id }}"><form method="post" action="{% url 'rename_folder' fo.id %}">{% csrf_token %}
+      <h3>Rename folder</h3><input type="text" name="name" value="{{ fo.name }}" required>
+      <p class="mt"><button class="btn btn-primary" type="submit">Rename</button> <button class="btn" type="button" onclick="this.closest('dialog').close()">Cancel</button></p>
+    </form></dialog>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+<h2>Files</h2>
+{% include "core/_file_table.html" %}
+{% endblock %}

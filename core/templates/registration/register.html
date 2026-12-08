@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Create Free Account — Nimbus{% endblock %}
+{% block content %}<div class="auth-wrap"><div class="auth-card">
+<div class="center">{% include "core/_logo.html" %}<h1>Create your free account</h1><p class="muted">2 GB free storage · No card required</p></div>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" style="width:100%" type="submit">Create Free Account</button></form>
+<p class="center mt">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div></div>{% endblock %}
+{% block footer %}{% endblock %}

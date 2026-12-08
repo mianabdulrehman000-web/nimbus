@@ -1,0 +1,10 @@
+{% load nimbus_extras %}
+<form id="csrfForm">{% csrf_token %}</form>
+<div class="dropzone mb" id="dropzone" data-url="{% url 'upload' %}">
+  <div style="font-size:38px">☁️⬆️</div>
+  <strong>Drag &amp; drop files here</strong>
+  <p class="muted" style="margin:4px 0">or click to browse — multiple files supported · {{ plan.name }} plan: up to {{ plan.max_file_bytes|filesize }} per file</p>
+  <input type="file" id="fileInput" multiple hidden>
+  {% if folder %}<input type="hidden" id="uploadFolder" value="{{ folder.id }}">{% endif %}
+</div>
+<div id="uploadList" class="mb"></div>

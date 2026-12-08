@@ -1,0 +1,28 @@
+{% extends "core/app_base.html" %}
+{% load nimbus_extras %}
+{% block title %}Trash — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">🗑️ Trash</h1>
+<p class="muted">Files in Trash no longer count against your storage and their sharing links stop working. Restore them or delete them permanently.</p>
+<h2>Files</h2>
+<table>
+  <tr><th>File name</th><th>Size</th><th>Deleted</th><th>Actions</th></tr>
+  {% for f in files %}
+  <tr><td><span class="file-ic">{{ f.kind|kind_icon }}</span>{{ f.name }}</td><td>{{ f.size|filesize }}</td><td>{{ f.trashed_at|date:"M d, Y H:i" }}</td>
+  <td>
+    <form class="inline-form" method="post" action="{% url 'restore_file' f.id %}">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit">Restore</button></form>
+    <form class="inline-form" method="post" action="{% url 'delete_file_forever' f.id %}" onsubmit="return confirm('Permanently delete this file? This cannot be undone.')">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">Delete forever</button></form>
+  </td></tr>
+  {% empty %}<tr><td colspan="4" class="muted">Trash is empty.</td></tr>{% endfor %}
+</table>
+<h2 class="mt">Folders</h2>
+<table>
+  <tr><th>Folder</th><th>Actions</th></tr>
+  {% for fo in folders %}
+  <tr><td>📁 {{ fo.name }}</td><td>
+    <form class="inline-form" method="post" action="{% url 'restore_folder' fo.id %}">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit">Restore</button></form>
+    <form class="inline-form" method="post" action="{% url 'delete_folder_forever' fo.id %}" onsubmit="return confirm('Permanently delete this folder and its files?')">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">Delete forever</button></form>
+  </td></tr>
+  {% empty %}<tr><td colspan="2" class="muted">No folders in Trash.</td></tr>{% endfor %}
+</table>
+{% endblock %}

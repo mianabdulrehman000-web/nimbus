@@ -1,0 +1,14 @@
+{% load nimbus_extras %}
+<div class="toggle"><span>Monthly</span><div class="switch" id="billSwitch" onclick="this.classList.contains('on') ? setBilling(false) : setBilling(true)"></div><span>Yearly <span class="badge on">save ~17%</span></span></div>
+<div class="grid grid-3">
+{% for plan in plans %}
+  <div class="card {% if plan.slug == 'pro' %}plan-pop{% endif %}">
+    <h3>{{ plan.name }}</h3>
+    <div class="price"><span data-monthly="{{ plan.price_monthly|floatformat:0 }}" data-yearly="{{ plan.price_yearly|floatformat:0 }}">${{ plan.price_monthly|floatformat:0 }}</span> <small class="bill-period">/month</small></div>
+    <p>{{ plan.storage_bytes|filesize }} storage · files up to {{ plan.max_file_bytes|filesize }}</p>
+    <ul class="ticks">{% for f in plan.feature_list %}<li>{{ f }}</li>{% endfor %}</ul>
+    {% if user.is_authenticated %}<a class="btn {% if plan.slug == 'pro' %}btn-primary{% endif %}" href="{% url 'storage' %}">Choose {{ plan.name }}</a>
+    {% else %}<a class="btn {% if plan.slug == 'pro' %}btn-primary{% endif %}" href="{% url 'register' %}">Get Started</a>{% endif %}
+  </div>
+{% endfor %}
+</div>

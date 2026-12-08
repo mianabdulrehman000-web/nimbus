@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Receive a file with a code — Nimbus{% endblock %}
+{% block content %}
+<section style="padding:56px 0"><div class="container center">
+  <h1>📥 Receive a file with a code</h1>
+  <p class="muted" style="max-width:520px;margin:10px auto">Someone shared a file with you using a 6-character Nimbus code? Enter it below to open the file — no account needed.</p>
+  <div class="card" style="max-width:440px;margin:26px auto;text-align:left">
+    <form method="post">{% csrf_token %}
+      <label>Share code</label>
+      <input type="text" name="code" placeholder="e.g. K7M-4PQ" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;font-size:22px;letter-spacing:3px;text-align:center" required>
+      {% if error %}<p style="color:#dc2626;margin-top:10px">{{ error }}</p>{% endif %}
+      <p class="mt"><button class="btn btn-primary" type="submit" style="width:100%">Open file</button></p>
+    </form>
+  </div>
+  <p class="muted">Want to share with a code yourself? <a href="{% url 'register' %}">Create a free account</a>, upload a file and share it — every shared file gets its own code.</p>
+</div></section>
+{% endblock %}

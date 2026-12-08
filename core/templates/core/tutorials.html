@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Tutorials — Nimbus{% endblock %}
+{% block content %}
+<section class="block"><div class="container">
+  <h2 class="title">Nimbus Tutorials</h2>
+  <p class="sub">Short, step-by-step videos that walk you through the real Nimbus interface. New tutorial videos can be added any time from the admin dashboard.</p>
+  <div class="grid grid-3">
+  {% for t in tutorials %}
+    <div class="card">
+      {% if t.video_url %}<iframe class="tutvid" src="{{ t.video_url }}" allowfullscreen title="{{ t.title }}"></iframe>
+      {% elif t.thumbnail %}<img src="{{ t.thumbnail.url }}" alt="{{ t.title }}" style="width:100%;border-radius:12px">
+      {% else %}<div class="video-ph"><span class="play">▶️</span><span>Video coming soon</span><small>Upload from the admin dashboard</small></div>{% endif %}
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.description }}</p>
+      <p class="mt"><span class="badge">⏱ {{ t.duration }}</span></p>
+    </div>
+  {% empty %}<p class="muted center">No tutorials published yet.</p>{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

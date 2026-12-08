@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Pricing — Nimbus{% endblock %}
+{% block content %}
+<section class="block"><div class="container">
+  <h2 class="title">Pricing Plans</h2>
+  <p class="sub">Plans and storage limits are managed from the Nimbus admin dashboard — pick the one that fits you today, change any time.</p>
+  {% include "core/_pricing.html" %}
+</div></section>
+{% endblock %}

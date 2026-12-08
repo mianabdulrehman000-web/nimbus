@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Nimbus — Your Files. Your Cloud. Your Control.{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%232563eb' d='M20 46a12 12 0 1 1 2.6-23.7A16 16 0 0 1 53 28a10 10 0 0 1-3 18z'/><path fill='%23fff' d='M32 24v14m0-14l-5 5m5-5l5 5' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+{% block navbar %}
+<nav class="navbar"><div class="container">
+  <a class="logo" href="{% url 'home' %}">{% include "core/_logo.html" %}Nimbus</a>
+  <div class="nav-links">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'home' %}#features">Features</a>
+    <a href="{% url 'pricing' %}">Pricing</a>
+    <a href="{% url 'tutorials' %}">Tutorials</a>
+    <a href="{% url 'receive_code' %}">Receive with a Code</a>
+    <a href="{% url 'deploy_guide' %}">Deployment Guide</a>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">🌓</button>
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary btn-sm" href="{% url 'dashboard' %}">My Dashboard</a>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Create Free Account</a>
+    {% endif %}
+  </div>
+</div></nav>
+{% endblock %}
+{% if messages %}<div class="messages">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+{% block footer %}
+<footer><div class="container">
+  <div class="cols">
+    <div>
+      <a class="logo" style="color:#fff" href="{% url 'home' %}">{% include "core/_logo.html" %}Nimbus</a>
+      <p>Store, organize, and share your files securely from anywhere — with links and QR codes anyone can use, no account needed to download.</p>
+    </div>
+    <div><h4>Product</h4><p><a href="{% url 'home' %}#features">Features</a></p><p><a href="{% url 'pricing' %}">Pricing</a></p><p><a href="{% url 'tutorials' %}">Tutorials</a></p></div>
+    <div><h4>Resources</h4><p><a href="{% url 'deploy_guide' %}">Deployment Guide</a></p><p><a href="{% url 'about' %}">About Us</a></p><p><a href="{% url 'contact' %}">Contact Us</a></p></div>
+    <div><h4>Legal</h4><p><a href="{% url 'privacy' %}">Privacy Policy</a></p><p><a href="{% url 'terms' %}">Terms and Conditions</a></p></div>
+  </div>
+  <p style="border-top:1px solid rgba(255,255,255,.18);padding-top:16px;margin-top:26px">© {% now "Y" %} Nimbus. All rights reserved.</p>
+</div></footer>
+{% endblock %}
+</body>
+</html>

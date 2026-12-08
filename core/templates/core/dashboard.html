@@ -1,0 +1,16 @@
+{% extends "core/app_base.html" %}
+{% load nimbus_extras %}
+{% block title %}Dashboard — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">Welcome back, {{ user.first_name|default:user.username }} 👋</h1>
+<div class="stat-grid">
+  <div class="stat"><div class="num">{{ used|filesize }}</div><div class="lbl">Used of {{ plan.storage_bytes|filesize }} ({{ plan.name }} plan)</div>
+    <div class="progress mt"><div style="width:{{ pct }}%"></div></div><div class="lbl mt">{{ available|filesize }} available · {{ pct }}% used</div></div>
+  <div class="stat"><div class="num">{{ total_files }}</div><div class="lbl">Total uploaded files</div></div>
+  <div class="stat"><div class="num">{{ total_folders }}</div><div class="lbl">Total folders</div></div>
+  <div class="stat"><div class="num">{{ total_shared }}</div><div class="lbl">Shared files</div></div>
+</div>
+{% include "core/_upload_box.html" %}
+<h2>Recent files</h2>
+{% include "core/_file_table.html" with files=recent %}
+{% endblock %}

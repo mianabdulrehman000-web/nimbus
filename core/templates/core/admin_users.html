@@ -1,0 +1,18 @@
+{% extends "core/app_base.html" %}
+{% block title %}Admin Users — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">👥 Registered Users</h1>
+<table><tr><th>Name</th><th>Email</th><th>Plan</th><th>Verified</th><th>Status</th><th>Joined</th><th>Actions</th></tr>
+{% for u in users %}<tr>
+  <td>{{ u.get_full_name|default:u.username }}{% if u.is_staff %} <span class="badge">Staff</span>{% endif %}</td>
+  <td>{{ u.email }}</td><td>{{ u.subscription.plan.name|default:"—" }}</td>
+  <td>{% if u.profile.email_verified %}✅{% else %}—{% endif %}</td>
+  <td>{% if u.is_active %}<span class="badge on">Active</span>{% else %}<span class="badge off">Suspended</span>{% endif %}</td>
+  <td>{{ u.date_joined|date:"M d, Y" }}</td>
+  <td>
+    <a class="btn btn-sm" href="/django-admin/auth/user/{{ u.id }}/change/">Edit</a>
+    <form class="inline-form" method="post" action="{% url 'admin_user_toggle' u.id %}">{% csrf_token %}<button class="btn btn-sm" type="submit">{% if u.is_active %}Suspend{% else %}Reactivate{% endif %}</button></form>
+    <form class="inline-form" method="post" action="{% url 'admin_user_delete' u.id %}" onsubmit="return confirm('Delete this user and all their files?')">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">Delete</button></form>
+  </td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "core/app_base.html" %}
+{% load nimbus_extras %}
+{% block title %}Shared Files — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">🔗 Shared Files</h1>
+<table>
+  <tr><th>File</th><th>Status</th><th>Downloads</th><th>Expires</th><th>Created</th><th>Actions</th></tr>
+  {% for link in links %}
+  <tr>
+    <td><span class="file-ic">{{ link.file.kind|kind_icon }}</span><a href="{% url 'share_detail' link.file.id %}">{{ link.file.name }}</a></td>
+    <td>{% if link.is_active and not link.is_expired %}<span class="badge on">Active</span>{% else %}<span class="badge off">Disabled / expired</span>{% endif %}{% if link.password_hash %} <span class="badge">🔒 Password</span>{% endif %}</td>
+    <td>{{ link.download_count }}{% if link.max_downloads %} / {{ link.max_downloads }}{% endif %}</td>
+    <td>{{ link.expires_at|date:"M d, Y H:i"|default:"Never" }}</td>
+    <td>{{ link.created_at|date:"M d, Y" }}</td>
+    <td>
+      <a class="btn btn-sm" href="{% url 'share_public' link.token %}" target="_blank">Preview</a>
+      <form class="inline-form" method="post" action="{% url 'share_toggle' link.file.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn btn-sm" type="submit">{% if link.is_active %}Disable{% else %}Enable{% endif %}</button></form>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="6" class="muted">You have not shared any files yet. Click Share on any file to create a link.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

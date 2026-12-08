@@ -1,0 +1,33 @@
+{% load nimbus_extras %}
+<table>
+  <tr><th>File name</th><th>Type</th><th>Size</th><th>Uploaded</th><th>Actions</th></tr>
+  {% for f in files %}
+  <tr>
+    <td><span class="file-ic">{{ f.kind|kind_icon }}</span><a href="{% url 'preview_file' f.id %}">{{ f.name }}</a>{% if f.share_link and f.share_link.is_active %} <span class="badge on">Shared</span>{% endif %}</td>
+    <td>{{ f.extension|upper|default:"File" }}</td>
+    <td>{{ f.size|filesize }}</td>
+    <td>{{ f.uploaded_at|date:"M d, Y H:i" }}</td>
+    <td>
+      <a class="btn btn-sm" href="{% url 'download_file' f.id %}">Download</a>
+      <form class="inline-form" method="post" action="{% url 'share_create' f.id %}">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit">Share</button></form>
+      <button class="btn btn-sm" onclick="document.getElementById('mv{{ f.id }}').showModal()">Move</button>
+      <button class="btn btn-sm" onclick="document.getElementById('rn{{ f.id }}').showModal()">Rename</button>
+      <form class="inline-form" method="post" action="{% url 'trash_file' f.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn btn-sm" type="submit">Trash</button></form>
+      <dialog id="mv{{ f.id }}"><form method="post" action="{% url 'move_file' f.id %}">{% csrf_token %}
+        <h3>Move “{{ f.name }}”</h3>
+        <label>Destination folder</label>
+        <select name="folder"><option value="">My Files (root)</option>{% for fo in all_folders %}<option value="{{ fo.id }}">{{ fo.path }}</option>{% endfor %}</select>
+        <p class="mt"><button class="btn btn-primary" type="submit">Move</button> <button class="btn" type="button" onclick="this.closest('dialog').close()">Cancel</button></p>
+      </form></dialog>
+      <dialog id="rn{{ f.id }}"><form method="post" action="{% url 'rename_file' f.id %}">{% csrf_token %}
+        <h3>Rename file</h3>
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <input type="text" name="name" value="{{ f.name }}" required>
+        <p class="mt"><button class="btn btn-primary" type="submit">Rename</button> <button class="btn" type="button" onclick="this.closest('dialog').close()">Cancel</button></p>
+      </form></dialog>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5" class="muted">No files here yet. Upload your first file above.</td></tr>
+  {% endfor %}
+</table>

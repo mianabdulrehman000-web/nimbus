@@ -1,0 +1,45 @@
+{% extends "core/app_base.html" %}
+{% load nimbus_extras %}
+{% block title %}Share — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">🔗 Share “{{ file.name }}”</h1>
+{% if link %}
+<div class="card" style="max-width:640px">
+  <p>Status: {% if link.is_active %}<span class="badge on">Sharing active</span>{% else %}<span class="badge off">Sharing disabled</span>{% endif %}
+     · Downloads: <strong>{{ link.download_count }}</strong>{% if link.max_downloads %} / {{ link.max_downloads }}{% endif %}
+     {% if link.is_expired %} · <span class="badge off">Expired {{ link.expires_at|date:"M d, Y H:i" }}</span>{% endif %}</p>
+  <label>Sharing link</label>
+  <div class="copy-row"><input type="text" id="shareUrl" readonly value="{{ share_url }}"><button class="btn btn-primary" onclick="copyText('shareUrl', this)">Copy Link</button></div>
+  <label>Share code</label>
+  <div class="copy-row"><input type="text" id="shareCode" readonly value="{{ link.code_display }}" style="text-transform:uppercase;letter-spacing:2px;font-weight:700"><button class="btn btn-primary" onclick="copyText('shareCode', this)">Copy Code</button></div>
+  <p class="muted" style="margin-top:4px">Anyone can type this code into “Receive with a Code” in the top bar to open this file — no link needed.</p>
+  <div class="center mt">
+    <img class="qr-img" src="{% url 'share_qr' file.id %}" alt="QR code for the sharing link">
+    <p>
+      <a class="btn btn-sm" href="{% url 'share_qr' file.id %}?download=1">⬇️ Download QR Code</a>
+      <button class="btn btn-sm" onclick="window.open('{% url 'share_qr' file.id %}', '_blank')">🖨️ Print QR</button>
+      <a class="btn btn-sm btn-primary" href="{{ share_url }}" target="_blank">Preview Shared Page</a>
+    </p>
+  </div>
+  <hr style="border-color:var(--border)">
+  <h3>Sharing controls</h3>
+  <form method="post" action="{% url 'share_update' file.id %}">{% csrf_token %}
+    <label>Password protection {% if not plan.allow_password_links %}<span class="muted">(requires Pro or Business)</span>{% endif %}</label>
+    <input type="password" name="password" placeholder="{% if link.password_hash %}Password set — enter a new one to change it{% else %}No password{% endif %}" {% if not plan.allow_password_links %}disabled{% endif %}>
+    <label>Expiration date {% if not plan.allow_expiry_links %}<span class="muted">(requires Pro or Business)</span>{% endif %}</label>
+    <input type="datetime-local" name="expires_at" {% if not plan.allow_expiry_links %}disabled{% endif %}>
+    {% if link.expires_at %}<label style="font-weight:400"><input type="checkbox" name="clear_expiry" style="width:auto"> Clear current expiry ({{ link.expires_at|date:"M d, Y H:i" }})</label>{% endif %}
+    <label>Maximum downloads (blank = unlimited)</label>
+    <input type="number" name="max_downloads" min="1" value="{{ link.max_downloads|default:'' }}">
+    <p class="mt"><button class="btn btn-primary" type="submit">Save sharing settings</button></p>
+  </form>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <form method="post" action="{% url 'share_regenerate' file.id %}" onsubmit="return confirm('Generate a new link? The old link, code and QR code will stop working.')">{% csrf_token %}<button class="btn" type="submit">🔄 Regenerate link</button></form>
+    <form method="post" action="{% url 'share_toggle' file.id %}">{% csrf_token %}<button class="btn" type="submit">{% if link.is_active %}⏸️ Disable sharing{% else %}▶️ Enable sharing{% endif %}</button></form>
+  </div>
+</div>
+{% else %}
+<div class="card" style="max-width:640px"><p>This file is not shared yet.</p>
+<form method="post" action="{% url 'share_create' file.id %}">{% csrf_token %}<button class="btn btn-primary" type="submit">Create sharing link &amp; QR code</button></form></div>
+{% endif %}
+{% endblock %}

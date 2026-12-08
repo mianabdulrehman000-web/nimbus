@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load nimbus_extras %}
+{% block content %}
+<header class="hero"><div class="container">
+  <h1>Your Files. Your Cloud. Your Control.</h1>
+  <p>Store, organize, and share your files securely from anywhere. Upload documents, create folders, and share files instantly using links and QR codes.</p>
+  <a class="btn btn-primary" href="{% url 'register' %}">Get Started Free</a>
+  <a class="btn" href="#features">Explore Features</a>
+  <div class="hero-art" aria-hidden="true">
+    <div style="display:flex;gap:10px;margin-bottom:14px"><span>🔴</span><span>🟡</span><span>🟢</span><strong style="margin-left:8px">Nimbus Dashboard</strong></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;text-align:left">
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px">☁️ Storage<br><strong>1.2 GB / 2 GB</strong></div>
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px">📁 Folders<br><strong>12 folders</strong></div>
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px">🔗 Shared<br><strong>8 files shared</strong></div>
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px">📱 QR Codes<br><strong>Auto-generated</strong></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="block"><div class="container">
+  <h2 class="title">How Nimbus Works</h2>
+  <p class="sub">Three simple steps between you and your files — anywhere, on any device.</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="step-num">1</div><h3>Upload</h3><p>Upload your documents, images, videos, and other files.</p></div>
+    <div class="card"><div class="step-num">2</div><h3>Organize</h3><p>Create folders and manage your personal cloud storage.</p></div>
+    <div class="card"><div class="step-num">3</div><h3>Share</h3><p>Generate a unique sharing link and QR code to share your files with anyone.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="features" style="background:var(--surface)"><div class="container">
+  <h2 class="title">Everything You Need in One Cloud</h2>
+  <p class="sub">Powerful features, wrapped in a simple, modern interface.</p>
+  <div class="grid grid-4">
+    <div class="card"><div class="icon">☁️</div><h3>Cloud File Storage</h3><p>Your files stored securely and available from anywhere.</p></div>
+    <div class="card"><div class="icon">🧩</div><h3>Multiple File Formats</h3><p>PDFs, Office files, images, video, audio, archives and more.</p></div>
+    <div class="card"><div class="icon">📁</div><h3>Personal Folders</h3><p>Private, nested folders that only you can access.</p></div>
+    <div class="card"><div class="icon">🔗</div><h3>Instant File Sharing</h3><p>One click creates a secure sharing link for any file.</p></div>
+    <div class="card"><div class="icon">📱</div><h3>QR Code Generation</h3><p>Every link gets a QR code — download it or print it.</p></div>
+    <div class="card"><div class="icon">🔒</div><h3>Secure Downloads</h3><p>Random tokens, optional passwords, expiry and download limits.</p></div>
+    <div class="card"><div class="icon">🗂️</div><h3>File Management</h3><p>Rename, move, trash and restore files with ease.</p></div>
+    <div class="card"><div class="icon">📊</div><h3>Storage Usage Tracking</h3><p>See exactly how much space you have used and what remains.</p></div>
+    <div class="card"><div class="icon">👤</div><h3>User Authentication</h3><p>Email verification, secure login and password reset built in.</p></div>
+    <div class="card"><div class="icon">📲</div><h3>Responsive Access</h3><p>Desktop, tablet and mobile — Nimbus adapts to your screen.</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="container">
+  <h2 class="title">How File Sharing Works</h2>
+  <p class="sub">From upload to download in seconds — the recipient never needs an account.</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="step-num">1</div><p>A registered user uploads a file.</p></div>
+    <div class="card"><div class="step-num">2</div><p>The user clicks the Share button.</p></div>
+    <div class="card"><div class="step-num">3</div><p>Nimbus generates a unique sharing URL.</p></div>
+    <div class="card"><div class="step-num">4</div><p>A QR code is generated automatically for that URL.</p></div>
+    <div class="card"><div class="step-num">5</div><p>The user copies the link or downloads the QR code.</p></div>
+    <div class="card"><div class="step-num">6</div><p>The recipient opens the link or scans the QR code.</p></div>
+    <div class="card"><div class="step-num">7</div><p>The recipient downloads the file directly — no account needed.</p></div>
+  </div>
+  <p class="center mt"><a class="btn btn-primary" href="{% url 'register' %}">Try It Free</a></p>
+</div></section>
+
+<section class="block" style="background:var(--surface)"><div class="container">
+  <h2 class="title">Simple, Honest Pricing</h2>
+  <p class="sub">Start free. Upgrade when you need more space and control.</p>
+  {% include "core/_pricing.html" %}
+</div></section>
+
+<section class="block"><div class="container" style="max-width:820px">
+  <h2 class="title">Frequently Asked Questions</h2>
+  <p class="sub"></p>
+  {% for q, a in faqs %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+</div></section>
+{% endblock %}

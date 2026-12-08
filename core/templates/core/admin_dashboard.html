@@ -1,0 +1,33 @@
+{% extends "core/app_base.html" %}
+{% load nimbus_extras %}
+{% block title %}Admin — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">🛠️ Admin Dashboard</h1>
+<div class="stat-grid">
+  <div class="stat"><div class="num">{{ users }}</div><div class="lbl">Registered users</div></div>
+  <div class="stat"><div class="num">{{ files }}</div><div class="lbl">Uploaded files</div></div>
+  <div class="stat"><div class="num">{{ storage_used|filesize }}</div><div class="lbl">Total storage used</div></div>
+  <div class="stat"><div class="num">{{ links }}</div><div class="lbl">Sharing links</div></div>
+  <div class="stat"><div class="num">{{ downloads }}</div><div class="lbl">Guest downloads</div></div>
+</div>
+<p>
+  <a class="btn btn-primary btn-sm" href="{% url 'admin_users' %}">Manage users</a>
+  <a class="btn btn-sm" href="/django-admin/core/subscriptionplan/">Manage plans &amp; limits</a>
+  <a class="btn btn-sm" href="/django-admin/core/tutorial/">Manage tutorials</a>
+  <a class="btn btn-sm" href="/django-admin/core/sharedlink/">Manage sharing links</a>
+  <a class="btn btn-sm" href="/django-admin/core/storedfile/">View all files</a>
+  <a class="btn btn-sm" href="/django-admin/">Full Django admin</a>
+</p>
+<h2>Subscription plans</h2>
+<table><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Storage</th><th>Max file</th><th>Subscribers</th></tr>
+{% for p in plans %}<tr><td>{{ p.name }}</td><td>${{ p.price_monthly }}</td><td>${{ p.price_yearly }}</td><td>{{ p.storage_bytes|filesize }}</td><td>{{ p.max_file_bytes|filesize }}</td><td>{{ p.subscriptions.count }}</td></tr>{% endfor %}</table>
+<h2 class="mt">Recent users</h2>
+<table><tr><th>User</th><th>Email</th><th>Joined</th><th>Plan</th></tr>
+{% for u in recent_users %}<tr><td>{{ u.get_full_name|default:u.username }}</td><td>{{ u.email }}</td><td>{{ u.date_joined|date:"M d, Y" }}</td><td>{{ u.subscription.plan.name|default:"—" }}</td></tr>{% endfor %}</table>
+<h2 class="mt">Recent files</h2>
+<table><tr><th>File</th><th>Owner</th><th>Size</th><th>Uploaded</th></tr>
+{% for f in recent_files %}<tr><td>{{ f.name }}</td><td>{{ f.owner.email }}</td><td>{{ f.size|filesize }}</td><td>{{ f.uploaded_at|date:"M d, Y H:i" }}</td></tr>{% endfor %}</table>
+<h2 class="mt">Platform activity</h2>
+<table><tr><th>When</th><th>User</th><th>Action</th><th>Detail</th></tr>
+{% for a in activity %}<tr><td>{{ a.created_at|date:"M d H:i" }}</td><td>{{ a.user.email|default:"guest" }}</td><td>{{ a.action }}</td><td>{{ a.detail }}</td></tr>{% endfor %}</table>
+{% endblock %}

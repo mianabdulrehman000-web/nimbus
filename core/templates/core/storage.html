@@ -1,0 +1,22 @@
+{% extends "core/app_base.html" %}
+{% load nimbus_extras %}
+{% block title %}Storage — Nimbus{% endblock %}
+{% block app %}
+<h1 style="margin-top:0">💾 Storage</h1>
+<div class="stat mb"><div class="num">{{ used|filesize }} <small class="muted" style="font-size:16px">of {{ plan.storage_bytes|filesize }} used</small></div>
+<div class="progress mt"><div style="width:{{ pct }}%"></div></div>
+<p class="muted">{{ available|filesize }} available on the {{ plan.name }} plan · files up to {{ plan.max_file_bytes|filesize }} each</p></div>
+<h2>Change plan</h2>
+<p class="muted">Upgrades apply immediately and plan limits are enforced automatically.</p>
+<div class="grid grid-3">
+{% for p in plans %}
+  <div class="card {% if p.id == plan.id %}plan-pop{% endif %}">
+    <h3>{{ p.name }}{% if p.id == plan.id %} <span class="badge on">Current</span>{% endif %}</h3>
+    <div class="price">${{ p.price_monthly|floatformat:0 }} <small>/month</small></div>
+    <p>{{ p.storage_bytes|filesize }} storage · files up to {{ p.max_file_bytes|filesize }}</p>
+    <ul class="ticks">{% for f in p.feature_list %}<li>{{ f }}</li>{% endfor %}</ul>
+    {% if p.id != plan.id %}<form method="post" action="{% url 'change_plan' p.slug %}">{% csrf_token %}<button class="btn btn-primary" type="submit">Switch to {{ p.name }}</button></form>{% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

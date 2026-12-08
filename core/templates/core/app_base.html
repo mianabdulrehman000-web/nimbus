@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="layout">
+  <aside class="sidebar">
+    <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">🏠 Dashboard</a>
+    <a href="{% url 'files' %}" class="{% if request.resolver_match.url_name == 'files' or request.resolver_match.url_name == 'folder' %}active{% endif %}">📄 My Files</a>
+    <a href="{% url 'files' %}">📁 My Folders</a>
+    <a href="{% url 'shared' %}" class="{% if request.resolver_match.url_name == 'shared' %}active{% endif %}">🔗 Shared Files</a>
+    <a href="{% url 'recent' %}" class="{% if request.resolver_match.url_name == 'recent' %}active{% endif %}">🕘 Recent Files</a>
+    <a href="{% url 'trash' %}" class="{% if request.resolver_match.url_name == 'trash' %}active{% endif %}">🗑️ Trash</a>
+    <a href="{% url 'storage' %}" class="{% if request.resolver_match.url_name == 'storage' %}active{% endif %}">💾 Storage</a>
+    <a href="{% url 'settings' %}" class="{% if request.resolver_match.url_name == 'settings' %}active{% endif %}">⚙️ Account Settings</a>
+    {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">🛠️ Admin Dashboard</a>{% endif %}
+    <form method="post" action="{% url 'logout' %}" style="margin-top:auto">{% csrf_token %}<button class="btn btn-ghost" type="submit">🚪 Logout</button></form>
+  </aside>
+  <div class="main">{% block app %}{% endblock %}</div>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
